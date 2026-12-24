@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: WhatsApp booking assistant for a dental clinic</title>
+<style>
+  :root{
+    --green:#075e54; --teal:#128c7e; --bubble-out:#d9fdd3; --bubble-in:#fff;
+    --chat-bg:#efeae2; --text:#111b21; --muted:#667781; --line:#e4e7ea; --btn:#027eb5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  body{background:#dfe3e6;display:flex;align-items:center;justify-content:center}
+  .phone{width:100%;height:100%;max-width:420px;background:var(--chat-bg);display:flex;flex-direction:column;overflow:hidden}
+  @media (min-width:600px){ .phone{height:min(880px,94vh);border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.22);border:9px solid #16191b} }
+
+  .demo-tag{background:#fff;color:var(--muted);font-size:11.5px;text-align:center;padding:6px 10px;border-bottom:1px solid var(--line);letter-spacing:.1px}
+  .demo-tag b{color:#8a6a00;font-weight:600}
+
+  header{background:var(--green);color:#fff;display:flex;align-items:center;gap:11px;padding:10px 14px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#eef7ef;display:flex;align-items:center;justify-content:center;flex:none}
+  .avatar svg{width:22px;height:22px}
+  .title{flex:1;min-width:0}
+  .name{font-weight:600;font-size:16px}
+  .sub{font-size:12px;opacity:.82;margin-top:1px}
+
+  .tabs{display:flex;background:var(--green);padding:0 8px}
+  .tab{flex:1;background:none;border:none;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;padding:9px 4px 10px;border-bottom:3px solid transparent;cursor:pointer}
+  .tab.on{color:#fff;border-bottom-color:#fff}
+
+  .view{flex:1;overflow-y:auto;display:none}
+  .view.on{display:flex}
+  .chat{flex-direction:column;gap:6px;padding:14px 10px 18px}
+
+  .notice{align-self:center;background:#fdf6d8;color:#54656f;font-size:12px;line-height:1.45;text-align:center;padding:7px 11px;border-radius:8px;max-width:90%}
+  .divider{align-self:center;background:#fff;color:var(--muted);font-size:11.5px;padding:4px 10px;border-radius:7px;margin:8px 0 4px;box-shadow:0 1px .5px rgba(0,0,0,.08)}
+  .msg{max-width:82%;padding:7px 9px 19px;border-radius:9px;font-size:14.5px;line-height:1.4;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.12);white-space:pre-line;word-wrap:break-word}
+  .msg.in{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:2px}
+  .msg.out{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:2px}
+  .msg .time{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:var(--muted)}
+  .msg.out .time::after{content:" ✓✓";color:#53bdeb}
+  .msg b{font-weight:600}
+  .sample{font-size:10.5px;color:#8a6a00;background:#fdf6d8;border-radius:4px;padding:1px 5px;margin-left:5px;white-space:nowrap}
+
+  .actions{align-self:flex-start;width:82%;display:flex;flex-direction:column;gap:4px}
+  .actions.grid{display:grid;grid-template-columns:1fr 1fr}
+  .actions button{background:#fff;color:var(--btn);border:none;border-radius:8px;padding:10px 10px;font-size:14px;font-weight:500;cursor:pointer;box-shadow:0 1px .5px rgba(0,0,0,.12)}
+  .actions button.quiet{background:transparent;box-shadow:none;color:var(--muted);font-weight:400;font-size:13px;padding:6px}
+  .actions button[disabled]{color:#a7b0b6;cursor:default}
+
+  .typing{align-self:flex-start;background:#fff;border-radius:9px;padding:11px 13px;box-shadow:0 1px .5px rgba(0,0,0,.12)}
+  .typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#9aa4ab;animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,80%,100%{opacity:.3}40%{opacity:1}}
+
+  footer{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
+  footer.hide{display:none}
+  footer input{flex:1;border:none;border-radius:20px;padding:10px 15px;font-size:14.5px;outline:none}
+  footer button{width:42px;height:42px;border-radius:50%;border:none;background:var(--teal);color:#fff;font-size:17px;cursor:pointer;flex:none}
+
+  /* Clinic view */
+  .clinic{flex-direction:column;background:#f7f8f9;padding:18px 16px 24px;gap:14px}
+  .clinic h2{font-size:17px;margin:0;font-weight:600}
+  .clinic .lead{font-size:13px;color:var(--muted);margin:-8px 0 0;line-height:1.45}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center}
+  .stat .n{font-size:22px;font-weight:600;color:var(--green)}
+  .stat .l{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .card .hd{font-size:12px;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+  .row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .t{width:62px;font-size:13px;font-weight:600;flex:none}
+  .row .who{flex:1;min-width:0}
+  .row .who div:first-child{font-size:14px}
+  .row .who div:last-child{font-size:12px;color:var(--muted)}
+  .pill{font-size:11px;border-radius:10px;padding:3px 8px;white-space:nowrap}
+  .pill.ok{background:#e3f6e8;color:#1e7b3a}
+  .pill.wait{background:#fdf3dc;color:#8a6a00}
+  .pill.desk{background:#e8f0fb;color:#1f5aa6}
+  .row.new{background:#f3fbf5}
+  .points{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+  .points p{margin:0;padding:10px 0;font-size:13.5px;line-height:1.45;border-bottom:1px solid var(--line)}
+  .points p:last-child{border-bottom:none}
+  .foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="demo-tag"><b>Demo by Yeshwanth</b> · not a real clinic's WhatsApp · sample bookings</div>
+  <header>
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path fill="#2e7d32" d="M20 4C10 4 5 9 5 16c0 1.3.2 2.5.6 3.6L4 21l1.1 1.1 1.7-1.7C8 20.8 9.3 21 10.6 21 17 21 20 14 20 4zm-9.4 15c-.8 0-1.5-.1-2.2-.3 2.4-3.6 5.3-6.4 8.6-8.7-3.8 1.6-6.9 4.2-9.6 7.5-.2-.7-.4-1.4-.4-2.2C7 11 10.6 7.3 17.9 6.1 17.4 14.4 14.8 19 10.6 19z"/></svg>
+    </div>
+    <div class="title">
+      <div class="name">Sample Dental Clinic</div>
+      <div class="sub" id="sub">replies instantly</div>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-v="day" type="button">Patient · daytime</button>
+    <button class="tab" data-v="night" type="button">Patient · after 8 PM</button>
+    <button class="tab" data-v="clinic" type="button">Clinic view</button>
+  </nav>
+
+  <div class="view chat on" id="chat" aria-live="polite"></div>
+
+  <div class="view clinic" id="clinic">
+    <h2>Today's WhatsApp bookings</h2>
+    <p class="lead">What the doctors and front desk would see. Every patient who messages gets a reply and a slot, even when nobody is free to pick up the phone.</p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="sTotal">5</div><div class="l">booked on WhatsApp</div></div>
+      <div class="stat"><div class="n" id="sNight">2</div><div class="l">booked after 8 PM</div></div>
+      <div class="stat"><div class="n" id="sConf">3</div><div class="l">confirmed by reminder</div></div>
+    </div>
+    <div class="card">
+      <div class="hd"><span id="cDay">Tomorrow</span><span class="sample">sample patients</span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="points">
+      <p><b>No missed patients.</b> Every message gets an instant reply, day or night, even when many patients write at the same time.</p>
+      <p><b>Fewer empty chairs.</b> Each patient gets a reminder the evening before and replies Yes, Change or Cancel. Cancelled slots open up again.</p>
+      <p><b>Your rules.</b> The doctors set the slots, the closed days and which questions go to a person.</p>
+    </div>
+    <div class="foot">Demo built by Yeshwanth for a clinic pitch.<br>Names and numbers here are sample values.</div>
+  </div>
+
+  <footer id="footer">
+    <input id="inp" placeholder="Type a message" autocomplete="off">
+    <button id="send" type="button" aria-label="Send">➤</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Sample clinic rules: closed Sundays.
+  // Anything marked SAMPLE is made up for the demo.
+  var HOURS = "Mon – Sat: 10:00 AM – 8:00 PM\nSunday: no appointments";
+  var ADDRESS = "Sample address, Main Road";
+  var SERVICES = ["Check-ups & teeth cleaning","Gum treatment","Root canal treatment","Braces & aligners","Dental implants","Wisdom tooth removal","Kids' dentistry","Smile makeover","Crowns, bridges & fillings","Dentures"];
+  var SLOTS = ["10:30 AM","12:00 PM","4:00 PM","6:30 PM"];   // SAMPLE
+  var SAMPLE_NAME = "Ravi";                                  // SAMPLE
+  var SAMPLE_ROWS = [                                         // SAMPLE
+    ["11:00 AM","Priya","Check-up / cleaning","ok","Confirmed"],
+    ["1:00 PM","Arjun","Tooth pain · booked 9:40 PM","ok","Confirmed"],
+    ["3:00 PM","Lakshmi","Braces / aligners","wait","Reminder sent"],
+    ["5:30 PM","Sameer","Implants · booked 10:05 PM","ok","Confirmed"],
+    ["7:00 PM","Kavya","Asked about costs","desk","For front desk"]
+  ];
+
+  var chat=document.getElementById('chat'), inp=document.getElementById('inp');
+  var gen=0, mode="day", night=false, booking={}, busy=false, awaitingName=false, made=null;
+
+  function clock(){
+    if(night) return "9:12 PM";
+    return "11:24 AM";
+  }
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function add(el){ chat.appendChild(el); chat.scrollTop=chat.scrollHeight; return el; }
+  function note(html,cls){ var d=document.createElement('div'); d.className=cls||'notice'; d.innerHTML=html; return add(d); }
+  function bubble(side,html,time){ var d=document.createElement('div'); d.className='msg '+side; d.innerHTML=html+'<span class="time">'+(time||clock())+'</span>'; return add(d); }
+  function lock(){ chat.querySelectorAll('.actions button').forEach(function(b){b.disabled=true;}); }
+  function buttons(list,grid){
+    var w=document.createElement('div'); w.className='actions'+(grid?' grid':'');
+    list.forEach(function(it){
+      var b=document.createElement('button'); b.type='button'; b.textContent=it[0]; if(it[2]) b.className=it[2];
+      b.onclick=function(){ if(busy) return; lock(); bubble('out',esc(it[0])); it[1](); };
+      w.appendChild(b);
+    });
+    return add(w);
+  }
+  function say(html,then,time){
+    busy=true; var g=gen;
+    var t=document.createElement('div'); t.className='typing'; t.innerHTML='<i></i><i></i><i></i>'; add(t);
+    setTimeout(function(){ t.remove(); if(g!==gen) return; bubble('in',html,time); busy=false; if(then) then(); },650);
+  }
+  function toMenu(){ say("Anything else I can help with?", menu); }
+
+  // ---------- patient flows ----------
+  function greet(){
+    if(night) say("Hi! Thanks for messaging <b>Sample Dental Clinic</b>.\n\nThe clinic is closed right now (open Mon – Sat, 10 AM – 8 PM), but you can book your visit here in a minute.", menu);
+    else say("Hi! Welcome to <b>Sample Dental Clinic</b>.\nI can book your visit or answer common questions right away.", menu);
+  }
+  function menu(){
+    buttons([
+      ["Book an appointment", bookStart],
+      ["Timings & location", timings],
+      ["Our services", services],
+      ["Talk to the clinic", desk]
+    ]);
+  }
+  function timings(){ say("<b>Timings</b>\n"+HOURS+"\n\n<b>Address</b>\n"+ADDRESS, function(){ buttons([["Book an appointment",bookStart],["Main menu",toMenu,"quiet"]]); }); }
+  function services(){ say("<b>Our treatments</b>\n• "+SERVICES.join("\n• ")+"\n\nThe doctor will advise you at your visit.", function(){ buttons([["Book an appointment",bookStart],["Main menu",toMenu,"quiet"]]); }); }
+  function desk(){
+    if(night) say("The clinic is closed now. I've noted your message and the team will reply here after 10 AM.", function(){ buttons([["Book an appointment",bookStart],["Main menu",toMenu,"quiet"]]); });
+    else say("Sure. I've passed this chat to the clinic team, and someone will reply here shortly.", function(){ buttons([["Main menu",toMenu,"quiet"]]); });
+  }
+
+  function bookStart(){
+    booking={};
+    say("What is the visit for?", function(){
+      buttons([
+        ["Check-up / cleaning",function(){reason("Check-up / cleaning");}],
+        ["Tooth pain",function(){reason("Tooth pain");}],
+        ["Braces / aligners",function(){reason("Braces / aligners");}],
+        ["Implants / missing tooth",function(){reason("Implants / missing tooth");}],
+        ["Something else",function(){reason("Consultation");}]
+      ]);
+    });
+  }
+  function reason(r){ booking.reason=r; pickDay(); }
+
+  function openDays(n){
+    var out=[], d=new Date(); d.setHours(12,0,0,0);
+    for(var i=1; out.length<n && i<14; i++){ var x=new Date(d); x.setDate(d.getDate()+i); if(x.getDay()!==0) out.push(x); }
+    return out;
+  }
+  function nextSunday(){ var d=new Date(); d.setHours(12,0,0,0); do{ d.setDate(d.getDate()+1); }while(d.getDay()!==0); return d; }
+  function label(x){ return x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}); }
+
+  function pickDay(){
+    say("Which day suits you?", function(){
+      var list=openDays(6).map(function(x){ return [label(x),function(){ booking.day=x; pickSlot(); }]; });
+      var w=buttons(list,true);
+      var s=document.createElement('button'); s.type='button'; s.className='quiet'; s.textContent='Can I come on Sunday?';
+      s.style.gridColumn='1 / -1';
+      s.onclick=function(){ if(busy) return; lock(); bubble('out','Can I come on Sunday?'); sunday(); };
+      w.appendChild(s);
+    });
+  }
+  function sunday(){
+    var sun=nextSunday(), sat=new Date(sun), mon=new Date(sun);
+    sat.setDate(sun.getDate()-1); mon.setDate(sun.getDate()+1);
+    var opts=[];
+    var tomorrow=new Date(); tomorrow.setHours(0,0,0,0); tomorrow.setDate(tomorrow.getDate()+1);
+    if(sat>=tomorrow) opts.push(sat);
+    opts.push(mon);
+    say("Sorry, we don't take appointments on Sundays. The closest open "+(opts.length>1?"days are <b>"+label(sat)+"</b> and <b>"+label(mon)+"</b>.":"day is <b>"+label(mon)+"</b>."), function(){
+      var list=opts.map(function(d){ return ["Book "+label(d),function(){ booking.day=d; if(!booking.reason) booking.reason="Consultation"; pickSlot(); }]; });
+      list.push(["Pick another day",pickDay,"quiet"]);
+      buttons(list);
+    });
+  }
+  function pickSlot(){
+    say("Free times on <b>"+label(booking.day)+"</b><span class='sample'>sample</span>", function(){
+      buttons(SLOTS.map(function(s){ return [s,function(){ booking.slot=s; askName(); }]; }),true);
+    });
+  }
+  function askName(){
+    say("What name should I book it under?", function(){
+      buttons([[SAMPLE_NAME+"  (sample name)",function(){ booking.name=SAMPLE_NAME; confirm(); }]]);
+      awaitingName=true; inp.placeholder="Or type a name";
+    });
+  }
+  function confirm(){
+    awaitingName=false; inp.placeholder="Type a message";
+    made={slot:booking.slot,name:booking.name,reason:booking.reason,night:night,day:booking.day};
+    say("✅ <b>You're booked, "+esc(booking.name)+"</b>\n\n📅 "+label(booking.day)+", "+booking.slot+"\n🦷 "+booking.reason+"\n📍 Sample address, Main Road\n\nI'll send a reminder the evening before."+(night?" The clinic team will see your booking in the morning.":""), function(){ var g=gen; setTimeout(function(){ if(g===gen) reminder(); },800); });
+  }
+  function reminder(){
+    var before=new Date(booking.day); before.setDate(before.getDate()-1);
+    note("Automatic reminder · "+label(before)+", 6:00 PM","divider");
+    say("⏰ Hi "+esc(booking.name)+", a reminder of your visit to <b>Sample Dental Clinic</b> tomorrow, <b>"+label(booking.day)+" at "+booking.slot+"</b>.\n\nWill you be able to come?", function(){
+      buttons([
+        ["Yes, I'll be there",function(){ made.confirmed=true; say("Great, see you tomorrow!", end); }],
+        ["Change my time",function(){ say("No problem, let's find a new time.", pickDay); }],
+        ["Cancel",function(){ made=null; say("Done, your visit is cancelled and the slot is open again. Message us any time to book.", end); }]
+      ]);
+    },"6:00 PM");
+  }
+  function end(){
+    var w=buttons([["See what the clinic sees →",function(){ show('clinic'); }]]);
+  }
+
+  // ---------- typed messages ----------
+  function handle(txt){
+    var t=txt.toLowerCase(); lock();
+    if(awaitingName){ booking.name=txt.slice(0,30); confirm(); return; }
+    if(/sunday/.test(t)){ sunday(); return; }
+    if(/price|cost|fee|charge|how much/.test(t)){ say("The doctor can guide you on treatment costs after a check-up. Shall I book a visit, or pass your question to the clinic?", function(){ buttons([["Book an appointment",bookStart],["Talk to the clinic",desk]]); }); return; }
+    if(/book|appoint|slot/.test(t)){ bookStart(); return; }
+    if(/time|timing|open|hour|address|where|location/.test(t)){ timings(); return; }
+    if(/service|treat/.test(t)){ services(); return; }
+    if(/human|staff|desk|call|talk|doctor/.test(t)){ desk(); return; }
+    greet();
+  }
+  function send(){ var v=inp.value.trim(); if(!v||busy) return; inp.value=''; bubble('out',esc(v)); handle(v); }
+  document.getElementById('send').onclick=send;
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') send(); });
+
+  // ---------- clinic view ----------
+  function renderClinic(){
+    var rows=SAMPLE_ROWS.map(function(r){ return {t:r[0],n:r[1],d:r[2],c:r[3],s:r[4]}; });
+    var extra=0, extraNight=0, extraConf=0;
+    if(made){
+      extra=1; extraNight=made.night?1:0; extraConf=made.confirmed?1:0;
+      rows.push({t:made.slot,n:made.name+" (you, just now)",d:made.reason+(made.night?" · booked 9:12 PM":""),c:made.confirmed?'ok':'wait',s:made.confirmed?'Confirmed':'Reminder sent',isNew:true});
+      document.getElementById('cDay').textContent=label(made.day);
+    } else document.getElementById('cDay').textContent=label(openDays(1)[0]);
+    rows.sort(function(a,b){ return toMin(a.t)-toMin(b.t); });
+    document.getElementById('rows').innerHTML=rows.map(function(r){
+      return '<div class="row'+(r.isNew?' new':'')+'"><div class="t">'+r.t+'</div><div class="who"><div>'+esc(r.n)+'</div><div>'+esc(r.d)+'</div></div><span class="pill '+r.c+'">'+r.s+'</span></div>';
+    }).join('');
+    document.getElementById('sTotal').textContent=5+extra;
+    document.getElementById('sNight').textContent=2+extraNight;
+    document.getElementById('sConf').textContent=3+extraConf;
+  }
+  function toMin(s){ var m=s.match(/(\d+):(\d+)\s*(AM|PM)/); var h=+m[1]%12+(m[3]==='PM'?12:0); return h*60+(+m[2]); }
+
+  // ---------- tabs ----------
+  function startChat(){
+    gen++; chat.innerHTML=''; booking={}; busy=false; awaitingName=false; inp.placeholder="Type a message";
+    document.getElementById('sub').textContent=night?"clinic closed · replies instantly":"replies instantly";
+    note("This is a <b>demo</b> by Yeshwanth showing how WhatsApp could reply and book patients for a dental clinic. It is not a real clinic's chat.");
+    note(night?"A patient messages at 9:12 PM":"A patient messages during clinic hours","divider");
+    var g=gen; setTimeout(function(){ if(g!==gen) return; bubble('out','Hi, I want to book an appointment'); greet(); },350);
+  }
+  function show(v){
+    mode=v;
+    document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+    var isClinic=v==='clinic';
+    document.getElementById('chat').classList.toggle('on',!isClinic);
+    document.getElementById('clinic').classList.toggle('on',isClinic);
+    document.getElementById('footer').classList.toggle('hide',isClinic);
+    if(isClinic){ gen++; busy=false; document.getElementById('sub').textContent="clinic dashboard (demo)"; renderClinic(); return; }
+    night=(v==='night'); startChat();
+  }
+  document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){ show(b.dataset.v); }; });
+  show('day');
+})();
+</script>
+</body>
+</html>

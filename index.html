@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeshwanth Reddy Chintala: report automation</title>
+<meta name="claude:search" content="An interactive one-page portfolio from a freelance automation builder, for operations and MIS teams. Visitors run a demo that turns dummy shipment data into a profit report, browse a real automated daily report, try a clickable WhatsApp booking demo and open live projects. Dark plum page with rose accents, like a product demo or capability statement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#241629;--bg3:#2e1d35;--ink:#fff;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--line:#3a2742}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05}
+h1{font-weight:300;font-size:clamp(34px,5.2vw,54px)}
+h2{font-weight:500;font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-weight:500;font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.sub{color:var(--soft);font-size:17px}
+.small{color:var(--dusk);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--rose);color:#1a0f1f;border:0;border-radius:999px;padding:12px 22px;font-weight:600;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:default}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#3a1f33;color:var(--rose);align-self:flex-start}
+.tag.d{background:#2c2440;color:#c7b6e0}
+header{padding:36px 0 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end}
+.who{color:var(--soft);font-size:17px;margin-top:14px}
+.prep{color:var(--dusk);font-size:14px;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts strong{display:block;font-family:"Inter Tight";font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.1}
+.facts span{color:var(--soft);font-size:13.5px}
+.demo{background:var(--bg2);border-block:1px solid var(--line);padding:26px 0 34px}
+.app{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg3)}
+.file{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--soft)}
+.file svg{width:26px;height:26px;stroke:var(--rose);fill:none;stroke-width:1.6;flex:none}
+.stage{padding:20px 18px;min-height:380px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:560px}
+.steps li{display:flex;gap:12px;align-items:center;color:var(--dusk)}
+.steps li.on{color:var(--ink)}.steps li.done{color:var(--soft)}
+.steps i{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px}
+.steps li.done i{background:var(--rose);border-color:var(--rose);color:#1a0f1f}
+.prog{height:6px;background:var(--line);border-radius:6px;margin:16px 0 4px;max-width:560px;overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--rose);transition:width .25s}
+.idle{display:grid;place-items:center;text-align:center;min-height:340px;color:var(--soft)}
+.idle p{margin:10px auto 18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:16px}
+.tabs button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{color:var(--dusk);font-size:13px}
+.kpi strong{display:block;font-family:"Inter Tight";font-weight:500;font-size:clamp(20px,2.4vw,28px)}
+.grid2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h3{font-size:16px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:9px}
+.row .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.row .t b{display:block;height:100%;background:var(--rose)}
+.row em{font-style:normal;text-align:right;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dusk);font-weight:500;font-size:13px;white-space:nowrap;position:sticky;top:0;background:var(--bg2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.low{color:var(--rose)}
+.scroll{overflow-x:auto}
+.mini{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
+.mini input,.mini select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;min-height:44px}
+section{padding:44px 0}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.pick{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:44px;display:flex;flex-direction:column;gap:8px}
+.pick b{font-family:"Inter Tight";font-weight:500;font-size:18px;line-height:1.2}
+.pick span:not(.tag){color:var(--soft);font-size:14px;line-height:1.45}
+.pick[aria-selected=true]{border-color:var(--rose);background:var(--bg3)}
+.view{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.view[hidden]{display:none}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.mail{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.mail .h{color:var(--dusk);font-size:13px}
+.mail .s{font-weight:600;margin:4px 0 10px}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--soft);font-size:13.5px;margin-top:8px}
+.why{margin-top:14px;border-left:3px solid var(--rose);padding:2px 0 2px 14px;color:var(--soft)}
+.why b{color:var(--ink)}
+.phone{width:100%;max-width:420px;height:720px;border:0;border-radius:24px;background:#0b141a;display:block;margin:0 auto}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live a,.live .card{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.live .card{border-style:dashed}
+.live a:hover{border-color:var(--rose)}
+.live b{font-family:"Inter Tight";font-weight:500;font-size:18px}
+.live span{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.live em{display:block;font-style:normal;color:var(--rose);font-size:14px;margin-top:8px}
+.live .card em{color:var(--dusk)}
+ol.plan{list-style:none;padding:0;margin:18px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ol.plan li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+ol.plan li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--rose);color:var(--rose);font-family:"Inter Tight";font-size:18px}
+ol.plan b{display:block;font-weight:600;margin-bottom:2px}
+ol.plan span{color:var(--soft);font-size:15px}
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:40px 0 56px}
+.contact{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--rose);padding:6px 0;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:900px){header,.grid2,.split{grid-template-columns:minmax(0,1fr)}.picker{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}ol.plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.live{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6em minmax(0,1fr) 5.5em;font-size:13px}table{font-size:13px}.phone{height:640px}.picker{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.prog b{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div>
+    <h1>Base data in. Shipment profit report out.</h1>
+    <p class="who"><strong>Yeshwanth Reddy Chintala</strong> · B.Tech Computer Science student and freelance automation builder, based in India. I write Python scripts that turn repeated reports into a scheduled run.</p>
+    <p class="prep">Built for freight and logistics teams that still prepare reports by hand.</p>
+  </div>
+  <div class="facts" aria-label="What the automation does">
+    <div><strong>1 click</strong><span>from raw export to finished report</span></div>
+    <div><strong>Every cycle</strong><span>runs on a schedule, by itself</span></div>
+    <div><strong>Excel</strong><span>in and out, in your own layout</span></div>
+  </div>
+</header>
+
+<div class="demo">
+  <div class="wrap">
+    <div class="app">
+      <div class="bar">
+        <div class="file">
+          <svg viewBox="0 0 24 24"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/></svg>
+          <span><b style="color:var(--ink)">base_data_cycle_21-31_Dec.xlsx</b> · <span id="rowsTxt">shipments</span> · 5 countries</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="tag d">Demo built for this page · dummy data</span>
+          <button class="btn" id="run">Run the report</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="idle">
+          <div>
+            <h3>This is what one click replaces</h3>
+            <p>Press <b>Run the report</b>. The script reads a 10-day export, matches each shipment to its revenue and cost, and builds the profit report for every country.</p>
+            <button class="btn ghost" id="run2">Run it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px">Every name, lane and number in this demo is made up. With real data, the report follows the exact layout a team already uses, in Excel.</p>
+  </div>
+</div>
+
+<section class="wrap">
+  <h2>Click through my work</h2>
+  <p class="sub">All of it is my own build, each one marked as a personal project, a demo or a hackathon project. The closest work to report automation comes first.</p>
+
+  <div class="picker" role="tablist" aria-label="Projects">
+    <button class="pick" role="tab" id="t-ig" aria-controls="v-ig" aria-selected="true"><span class="tag">Personal project</span><b>Automated daily report</b><span>Real output from a Python job that emailed me one combined file every morning</span></button>
+    <button class="pick" role="tab" id="t-wa" aria-controls="v-wa" aria-selected="false"><span class="tag d">Demo</span><b>WhatsApp booking assistant</b><span>A clickable demo I built to pitch a dental clinic</span></button>
+    <button class="pick" role="tab" id="t-sh" aria-controls="v-sh" aria-selected="false"><span class="tag d">Sample · dummy data</span><b>Shipment and billing sheet</b><span>A spreadsheet that matches shipments to invoices</span></button>
+    <button class="pick" role="tab" id="t-li" aria-controls="v-li" aria-selected="false"><span class="tag">Personal projects</span><b>Live apps and code</b><span>Python, machine learning and AI tools you can open now</span></button>
+  </div>
+
+  <div class="view" role="tabpanel" id="v-ig" aria-labelledby="t-ig">
+    <div class="split">
+      <div>
+        <h3 style="margin-bottom:10px">One file in the inbox, every morning</h3>
+        <p class="sub" style="font-size:16px">A Python script ran on a schedule on GitHub Actions. It collected the latest posts for each brand on my list, combined them into one CSV and emailed it to me. It started on my own PC with Windows Task Scheduler, then moved to the cloud so it runs with my laptop off.</p>
+        <div class="mail">
+          <div class="h">To: me · 20 Dec 2026, 2:58 PM</div>
+          <div class="s">Instagram Multi-Brand Report (2026-12-20) - 12 Brands</div>
+          <div>Attached is your multi-brand Instagram report for 2026-12-20.<br>Brands attempted: 12<br>Total posts/reels scraped: 60</div>
+          <div class="att">📎 instagram_report_2026-12-20.csv</div>
+        </div>
+        <p class="why"><b>Why it matters for you:</b> it's the same shape as your report. Raw data comes in, a script builds one clean file, and it lands in an inbox on time with nobody touching it.</p>
+        <p class="small">The email above is real. The rows beside it use sample values in the same columns, so this page doesn't republish anyone's posts. The code is in a private repository, and I'm happy to walk you through it.</p>
+      </div>
+      <div>
+        <div class="mini">
+          <label for="igBrand" class="small">Brand</label>
+          <select id="igBrand"></select>
+          <label for="igSort" class="small">Sort by</label>
+          <select id="igSort"><option value="2">Newest</option><option value="3">Likes</option><option value="4">Views</option><option value="5">Comments</option></select>
+        </div>
+        <div class="scroll" style="margin-top:12px;max-height:520px;overflow-y:auto">
+          <table><thead><tr><th>Brand</th><th>Type</th><th>Posted</th><th class="n">Likes</th><th class="n">Views</th><th class="n">Comments</th><th>Caption</th></tr></thead><tbody id="igBody"></tbody></table>
+        </div>
+        <p class="small" id="igCount" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" role="tabpanel" id="v-wa" aria-labelledby="t-wa" hidden>
+    <div class="split">
+      <div>
+        <h3 style="margin-bottom:10px">Try it: book a visit</h3>
+        <p class="sub" style="font-size:16px">I built this for a clinic pitch. A patient messages, picks a reason, a day and a time, and the slot is booked. It follows the clinic's rules (no Sunday bookings), sends a reminder the evening before, and gives the front desk one view of every booking.</p>
+        <p class="why"><b>Why it matters for you:</b> it takes a task people repeat many times a day and runs it the same way every time, by the business's own rules.</p>
+        <p class="small">A clickable demo, not connected to a live WhatsApp number. The clinic name and address are placeholders.</p>
+      </div>
+      <iframe class="phone" id="waFrame" title="WhatsApp booking assistant demo" data-src="whatsapp-demo.html"></iframe>
+    </div>
+  </div>
+
+  <div class="view" role="tabpanel" id="v-sh" aria-labelledby="t-sh" hidden>
+    <div class="split">
+      <div>
+        <h3 style="margin-bottom:10px">Shipment and billing matching</h3>
+        <p class="sub" style="font-size:16px">A sheet with two inputs, shipments and billing. It matches each shipment to its invoice and builds a daily summary of shipments, deliveries and billed amounts.</p>
+        <p class="why"><b>Where it goes next:</b> the demo at the top of this page takes the same matching one step further, to profit per shipment.</p>
+      </div>
+      <div class="panel">
+        <h3>Inside the sample sheet</h3>
+        <table><thead><tr><th>Tab</th><th>What it holds</th></tr></thead><tbody>
+          <tr><td>Shipments</td><td>One row per shipment: job, customer, route, dates</td></tr>
+          <tr><td>Billing</td><td>One row per invoice, linked to its job</td></tr>
+          <tr><td>Daily report</td><td>Totals for shipments, deliveries and billed amounts</td></tr>
+          <tr><td>Needs attention</td><td>Rows that don't match across the two inputs</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" role="tabpanel" id="v-li" aria-labelledby="t-li" hidden>
+    <div class="live">
+      <a href="https://yeshwanthreddy1306.github.io/AI-Resume-Summarizer/"><b>AI resume summarizer</b><span>Reads a PDF or pasted text and returns a structured summary. Works as a web app and a command-line tool.</span><em>Open live page</em></a>
+      <a href="https://github.com/YeshwanthReddy1306/RAG-based-PDF-chatbot"><b>PDF question-answering chat</b><span>Upload PDFs and ask questions; each answer cites the page it came from. FastAPI, LangChain, ChromaDB, React.</span><em>See the code</em></a>
+      <div class="card"><b>MedTrack</b><span>A digital patient case-taking system, built with my team for Smart India Hackathon 2026.</span><em>Walkthrough on request</em></div>
+    </div>
+    <p class="small" style="margin-top:12px">More on <a href="https://github.com/YeshwanthReddy1306">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:8px">
+  <h2>How I'd build a shipment profit report for your team</h2>
+  <ol class="plan">
+    <li><div><b>Start with one country</b><span>You share one past cycle's base data and the finished report your team made from it. Masked names are fine.</span></div></li>
+    <li><div><b>Build the script</b><span>A Python script that reads that data and produces the report in the exact Excel layout your team uses.</span></div></li>
+    <li><div><b>Match your past reports</b><span>We run it on 2 or 3 earlier cycles and compare it line by line with your team's reports until the numbers agree.</span></div></li>
+    <li><div><b>Your IT team installs it</b><span>It runs on your own machine or server. I send a written setup guide and join the setup call. Your credentials stay with your team.</span></div></li>
+    <li><div><b>Add the other countries</b><span>Once the first one matches, each country gets its own settings in the same script.</span></div></li>
+    <li><div><b>Optional: pull from the ERP</b><span>For no upload at all, I work with your ERP team to read the base data through its API.</span></div></li>
+    <li><div><b>2 months of support</b><span>After handover, I fix anything that breaks or needs changing for the first 2 months.</span></div></li>
+    <li><div><b>Your data stays with you</b><span>I only need sample data to build and test, and it can be masked.</span></div></li>
+  </ol>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Questions or a walkthrough</h2>
+    <p class="sub">Email me and I'll reply within 2 days.</p>
+    <div class="contact">
+      <a href="mailto:smileyesh2007@gmail.com">smileyesh2007@gmail.com</a>
+      <a href="https://linkedin.com/in/yeshwanth-reddy-chintala-b3528b366">LinkedIn: Yeshwanth Reddy Chintala</a>
+      <a href="https://github.com/YeshwanthReddy1306">GitHub: YeshwanthReddy1306</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const fmtL=n=>'₹'+(n/100000).toFixed(1)+' L';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let seed=21;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const C=[['India',620],['Branch B',280],['Branch C',240],['Branch D',190],['Branch E',150]];
+const modes=['Sea FCL','Sea LCL','Air'];
+const ports=['Port A','Port B','Port C','Port D','Port E','Port F','Port G','Port H'];
+const data={};
+C.forEach(([c,n],ci)=>{data[c]=[];for(let i=0;i<n;i++){const m=modes[rnd()<.5?0:rnd()<.6?1:2];const rev=(m==='Sea FCL'?90000:m==='Air'?60000:28000)*(.6+rnd()*.9);const mg=rnd()<.08?-.04+rnd()*.08:.06+rnd()*.16;const o=ports[Math.floor(rnd()*4)],d=ports[4+Math.floor(rnd()*4)];data[c].push({job:'J'+(ci+1)+String(10000+i).slice(1),cust:'Customer '+String(1+Math.floor(rnd()*60)).padStart(2,'0'),mode:m,lane:o+' → '+d,rev,cost:rev*(1-mg)})}});
+const total=C.reduce((a,[,n])=>a+n,0);$('rowsTxt').textContent=total.toLocaleString('en-IN')+' shipments';
+
+const stage=$('stage');
+const stepsTxt=['Reading base_data_cycle_21-31_Dec.xlsx','Matching each job to its revenue and cost lines','Calculating profit and margin per shipment','Building the report for 5 countries','Saving shipment_profit_report.xlsx and emailing the team'];
+let q='';
+function run(){
+  $('run').disabled=true;
+  stage.innerHTML='<ul class="steps">'+stepsTxt.map(s=>'<li><i></i>'+esc(s)+'</li>').join('')+'</ul><div class="prog"><b id="pb"></b></div><p class="small" id="pt"></p>';
+  const li=[...stage.querySelectorAll('li')];let k=0;
+  const tick=()=>{li.forEach((e,i)=>{e.className=i<k?'done':i===k?'on':'';e.querySelector('i').textContent=i<k?'✓':''});$('pb').style.width=(k/li.length*100)+'%';$('pt').textContent=k<li.length?'Working…':'Done. Report ready for all 5 countries.';if(k<li.length){k++;setTimeout(tick,reduce?0:420)}else setTimeout(()=>{report('India');$('run').disabled=false;$('run').textContent='Run again'},reduce?0:350)};
+  tick();
+}
+$('run').addEventListener('click',run);$('run2').addEventListener('click',run);
+
+function report(c){
+  const rows=data[c],rev=rows.reduce((a,r)=>a+r.rev,0),cost=rows.reduce((a,r)=>a+r.cost,0),gp=rev-cost;
+  const byMode=modes.map(m=>{const r=rows.filter(x=>x.mode===m);return[m,r.reduce((a,x)=>a+x.rev-x.cost,0),r.length]});
+  const max=Math.max(...byMode.map(x=>x[1]));
+  const lanes={};rows.forEach(r=>{lanes[r.lane]=(lanes[r.lane]||0)+r.rev-r.cost});
+  const top=Object.entries(lanes).sort((a,b)=>b[1]-a[1]).slice(0,5),lmax=top[0][1];
+  const low=rows.filter(r=>(r.rev-r.cost)/r.rev<.03).length;
+  stage.innerHTML=
+   '<div class="tabs" role="tablist" aria-label="Country">'+C.map(([n])=>'<button role="tab" aria-selected="'+(n===c)+'" data-c="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>'+
+   '<div class="kpis">'+
+    '<div class="kpi"><span>Shipments</span><strong>'+rows.length.toLocaleString('en-IN')+'</strong></div>'+
+    '<div class="kpi"><span>Revenue</span><strong>'+fmtL(rev)+'</strong></div>'+
+    '<div class="kpi"><span>Gross profit</span><strong>'+fmtL(gp)+'</strong></div>'+
+    '<div class="kpi"><span>Margin</span><strong>'+(gp/rev*100).toFixed(1)+'%</strong></div></div>'+
+   '<div class="grid2"><div class="panel"><h3>Profit by mode</h3>'+byMode.map(([m,p,n])=>'<div class="row"><span>'+m+' <span class="small">('+n+')</span></span><span class="t"><b style="width:'+(p/max*100)+'%"></b></span><em>'+fmtL(p)+'</em></div>').join('')+
+     '<h3 style="margin-top:18px">Top 5 lanes by profit</h3>'+top.map(([l,p])=>'<div class="row"><span>'+esc(l)+'</span><span class="t"><b style="width:'+(p/lmax*100)+'%"></b></span><em>'+fmtL(p)+'</em></div>').join('')+
+     '<p class="small" style="margin-top:10px">'+low+' shipments under 3% margin, shown in rose in the list.</p></div>'+
+   '<div class="panel"><h3>Shipments, highest profit first</h3><div class="mini" style="margin:0 0 8px"><label for="q" class="small">Search</label><input id="q" placeholder="Job, customer or port" value="'+esc(q)+'"></div><div class="scroll" style="max-height:360px;overflow-y:auto"><table><thead><tr><th>Job</th><th>Customer</th><th>Mode</th><th class="n">Revenue</th><th class="n">Profit</th><th class="n">Margin</th></tr></thead><tbody id="tb"></tbody></table></div><p class="small" id="tc" style="margin-top:6px"></p></div></div>';
+  stage.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>report(b.dataset.c)));
+  const draw=()=>{const s=q.toLowerCase();const list=rows.filter(r=>!s||(r.job+r.cust+r.lane).toLowerCase().includes(s)).sort((a,b)=>(b.rev-b.cost)-(a.rev-a.cost));
+    $('tb').innerHTML=list.slice(0,40).map(r=>{const p=r.rev-r.cost,m=p/r.rev*100,l=m<3?' low':'';return'<tr><td>'+r.job+'</td><td>'+esc(r.cust)+'</td><td>'+r.mode+'</td><td class="n">'+fmt(r.rev)+'</td><td class="n'+l+'">'+fmt(p)+'</td><td class="n'+l+'">'+m.toFixed(1)+'%</td></tr>'}).join('');
+    $('tc').textContent='Showing '+Math.min(40,list.length)+' of '+list.length+' shipments';};
+  $('q').addEventListener('input',e=>{q=e.target.value;draw()});draw();
+}
+
+const picks=[...document.querySelectorAll('.pick')];
+picks.forEach(p=>p.addEventListener('click',()=>{picks.forEach(x=>{const on=x===p;x.setAttribute('aria-selected',on);$(x.getAttribute('aria-controls')).hidden=!on});if(p.id==='t-wa'){const f=$('waFrame');if(!f.getAttribute('src'))f.src=f.dataset.src}}));
+
+const IG=[["Brand 01", "Photo", "2026-12-05", 3902, 0, 50, "New colourway, back in stock this week"], ["Brand 01", "Reel", "2026-12-18", 3383, 13137, 46, "How we test every unit before it ships"], ["Brand 01", "Reel", "2026-12-17", 3746, 28940, 4, "New colourway, back in stock this week"], ["Brand 01", "Photo", "2026-12-03", 1732, 0, 30, "New colourway, back in stock this week"], ["Brand 01", "Carousel", "2026-12-02", 1758, 0, 105, "How we test every unit before it ships"], ["Brand 02", "Reel", "2026-12-08", 3900, 83457, 80, "How we test every unit before it ships"], ["Brand 02", "Reel", "2026-12-19", 2383, 52793, 6, "Behind the scenes at the workshop"], ["Brand 02", "Reel", "2026-12-05", 2300, 38759, 53, "Behind the scenes at the workshop"], ["Brand 02", "Carousel", "2026-12-19", 502, 0, 39, "How we test every unit before it ships"], ["Brand 02", "Carousel", "2026-12-04", 760, 0, 74, "How we test every unit before it ships"], ["Brand 03", "Carousel", "2026-12-12", 789, 0, 12, "How we test every unit before it ships"], ["Brand 03", "Carousel", "2026-12-19", 277, 0, 7, "How we test every unit before it ships"], ["Brand 03", "Reel", "2026-12-18", 2053, 56845, 99, "Customer setup of the month"], ["Brand 03", "Photo", "2026-12-15", 2418, 0, 46, "Customer setup of the month"], ["Brand 03", "Reel", "2026-12-06", 3273, 32794, 10, "How we test every unit before it ships"], ["Brand 04", "Photo", "2026-12-16", 2171, 0, 112, "Customer setup of the month"], ["Brand 04", "Carousel", "2026-12-10", 1858, 0, 77, "New colourway, back in stock this week"], ["Brand 04", "Reel", "2026-12-14", 2116, 22421, 96, "Customer setup of the month"], ["Brand 04", "Reel", "2026-12-16", 3842, 56072, 5, "New colourway, back in stock this week"], ["Brand 04", "Carousel", "2026-12-11", 2367, 0, 43, "Customer setup of the month"], ["Brand 05", "Carousel", "2026-12-19", 2054, 0, 102, "Gift guide for every budget"], ["Brand 05", "Reel", "2026-12-03", 3460, 36181, 60, "New colourway, back in stock this week"], ["Brand 05", "Reel", "2026-12-10", 3014, 85620, 73, "Gift guide for every budget"], ["Brand 05", "Photo", "2026-12-13", 2955, 0, 113, "Customer setup of the month"], ["Brand 05", "Reel", "2026-12-15", 3872, 47391, 21, "How we test every unit before it ships"], ["Brand 06", "Reel", "2026-12-02", 2042, 29400, 98, "Customer setup of the month"], ["Brand 06", "Reel", "2026-12-08", 3044, 52953, 50, "Gift guide for every budget"], ["Brand 06", "Reel", "2026-12-15", 701, 53444, 70, "Customer setup of the month"], ["Brand 06", "Reel", "2026-12-14", 3375, 72918, 35, "Gift guide for every budget"], ["Brand 06", "Photo", "2026-12-13", 2816, 0, 29, "Behind the scenes at the workshop"], ["Brand 07", "Reel", "2026-12-05", 741, 31203, 84, "Behind the scenes at the workshop"], ["Brand 07", "Reel", "2026-12-19", 2006, 24700, 33, "Customer setup of the month"], ["Brand 07", "Reel", "2026-12-14", 616, 70869, 47, "How we test every unit before it ships"], ["Brand 07", "Carousel", "2026-12-05", 1325, 0, 88, "How we test every unit before it ships"], ["Brand 07", "Carousel", "2026-12-02", 2702, 0, 58, "How we test every unit before it ships"], ["Brand 08", "Photo", "2026-12-13", 1650, 0, 50, "New colourway, back in stock this week"], ["Brand 08", "Photo", "2026-12-13", 2618, 0, 7, "Behind the scenes at the workshop"], ["Brand 08", "Reel", "2026-12-15", 875, 22073, 14, "Customer setup of the month"], ["Brand 08", "Carousel", "2026-12-04", 235, 0, 0, "How we test every unit before it ships"], ["Brand 08", "Reel", "2026-12-04", 2217, 48459, 78, "New colourway, back in stock this week"], ["Brand 09", "Reel", "2026-12-07", 3601, 81287, 48, "Behind the scenes at the workshop"], ["Brand 09", "Carousel", "2026-12-12", 1053, 0, 77, "Customer setup of the month"], ["Brand 09", "Photo", "2026-12-04", 523, 0, 108, "Gift guide for every budget"], ["Brand 09", "Photo", "2026-12-16", 1987, 0, 39, "New colourway, back in stock this week"], ["Brand 09", "Reel", "2026-12-11", 438, 35502, 61, "Behind the scenes at the workshop"], ["Brand 10", "Carousel", "2026-12-07", 114, 0, 67, "Customer setup of the month"], ["Brand 10", "Reel", "2026-12-18", 2846, 4344, 97, "How we test every unit before it ships"], ["Brand 10", "Photo", "2026-12-03", 2653, 0, 89, "Customer setup of the month"], ["Brand 10", "Carousel", "2026-12-06", 1522, 0, 45, "Behind the scenes at the workshop"], ["Brand 10", "Carousel", "2026-12-17", 2238, 0, 42, "Behind the scenes at the workshop"], ["Brand 11", "Carousel", "2026-12-07", 3343, 0, 103, "Behind the scenes at the workshop"], ["Brand 11", "Photo", "2026-12-08", 3050, 0, 25, "How we test every unit before it ships"], ["Brand 11", "Photo", "2026-12-01", 1476, 0, 3, "Customer setup of the month"], ["Brand 11", "Photo", "2026-12-07", 1081, 0, 88, "How we test every unit before it ships"], ["Brand 11", "Photo", "2026-12-12", 1851, 0, 46, "New colourway, back in stock this week"], ["Brand 12", "Reel", "2026-12-08", 438, 62414, 25, "Customer setup of the month"], ["Brand 12", "Reel", "2026-12-20", 1996, 80788, 107, "New colourway, back in stock this week"], ["Brand 12", "Photo", "2026-12-12", 3744, 0, 102, "New colourway, back in stock this week"], ["Brand 12", "Carousel", "2026-12-13", 511, 0, 100, "Behind the scenes at the workshop"], ["Brand 12", "Photo", "2026-12-06", 3661, 0, 55, "Customer setup of the month"]];
+const brands=[...new Set(IG.map(r=>r[0]))];
+$('igBrand').innerHTML='<option value="">All '+brands.length+' brands</option>'+brands.map(b=>'<option>'+esc(b)+'</option>').join('');
+function ig(){const b=$('igBrand').value,k=+$('igSort').value;const list=IG.filter(r=>!b||r[0]===b).sort((x,y)=>k===2?y[2].localeCompare(x[2]):y[k]-x[k]);
+  $('igBody').innerHTML=list.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td style="white-space:nowrap">'+esc(r[2])+'</td><td class="n">'+r[3].toLocaleString('en-IN')+'</td><td class="n">'+(r[4]?r[4].toLocaleString('en-IN'):'–')+'</td><td class="n">'+r[5].toLocaleString('en-IN')+'</td><td style="min-width:220px;color:var(--soft)">'+esc(r[6])+'</td></tr>').join('');
+  $('igCount').textContent=list.length+' of '+IG.length+' sample rows, same columns as the real report';}
+$('igBrand').addEventListener('change',ig);$('igSort').addEventListener('change',ig);ig();
+}
+</script>
+</body>
+</html>
